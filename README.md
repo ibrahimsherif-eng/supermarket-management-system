@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="FreshMart Supermarket System Logo" width="140" />
+<p align="center">
+  <img src="assets/logo.png" alt="FreshMart Supermarket System Logo" width="39%">
+</p>
 
 # 🛒 FreshMart — Supermarket Management System
 

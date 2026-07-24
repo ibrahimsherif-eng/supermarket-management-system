@@ -49,23 +49,22 @@
 
 ## 📖 Table of Contents
 
-- [About The Project](#-about-the-project)
-- [Key Features](#-key-features)
-- [Built With](#-built-with)
-- [Project Structure](#-project-structure)
-- [Installation](#-installation)
-- [Usage](#-usage)
-- [Application Workflow](#-application-workflow)
-- [Screenshots](#-screenshots)
-- [Future Improvements](#-future-improvements)
-- [Performance](#-performance)
-- [Security](#-security)
-- [Code Quality](#-code-quality)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Author](#-author)
-- [Support](#-support)
-
+- 🚀 [About The Project](#-about-the-project)
+- ✨ [Key Features](#-key-features)
+- 🛠️ [Built With](#-built-with)
+- 📂 [Project Structure](#-project-structure)
+- ⚙️ [Installation](#-installation)
+- 💻 [Usage](#-usage)
+- 🔄 [Application Workflow](#-application-workflow)
+- 🖼️ [Screenshots](#-screenshots)
+- 🚧 [Future Improvements](#-future-improvements)
+- ⚡ [Performance](#-performance)
+- 🔒 [Security](#-security)
+- 🧹 [Code Quality](#-code-quality)
+- 🤝 [Contributing](#-contributing)
+- 📄 [License](#-license)
+- 👨‍💻 [Author](#-author)
+- ⭐ [Support](#-support)
 ---
 
 ## 🧭 About The Project

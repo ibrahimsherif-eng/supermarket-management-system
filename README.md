@@ -287,52 +287,40 @@ Every menu option loops back to the main menu automatically, so a full shopping 
 
 ## 🔄 Application Workflow
 
-```
-                     ┌─────────────────────┐
-                     │   Program Starts     │
-                     └──────────┬───────────┘
-                                │
-                     ┌──────────▼───────────┐
-                     │  Load Demo Inventory  │
-                     └──────────┬───────────┘
-                                │
-                     ┌──────────▼───────────┐
-                     │     Display Menu      │◄──────────────┐
-                     └──────────┬───────────┘                │
-                                │                              │
-                     ┌──────────▼───────────┐                │
-                     │   Read User Choice    │                │
-                     └──────────┬───────────┘                │
-                                │                              │
-                 ┌──────────────┼───────────────┐              │
-                 │              │               │              │
-        ┌────────▼───────┐  ┌───▼────────┐  ┌───▼────────┐    │
-        │  Exit  (“0”)    │  │ Valid menu │  │  Invalid    │    │
-        │                 │  │  option     │  │  input      │    │
-        └────────┬────────┘  └───┬────────┘  └───┬────────┘    │
-                 │               │                │              │
-                 │      ┌────────▼────────┐        │              │
-                 │      │  Dispatch to the  │        │              │
-                 │      │  matching menu_*  │        │              │
-                 │      │      method       │        │              │
-                 │      └────────┬────────┘        │              │
-                 │               │                │              │
-                 │      ┌────────▼────────┐        │              │
-                 │      │  Process data     │        │              │
-                 │      │  (cart / search /  │       │              │
-                 │      │  sort / checkout)  │       │              │
-                 │      └────────┬────────┘        │              │
-                 │               │                │              │
-                 │      ┌────────▼────────┐        │              │
-                 │      │  Print result to  │────────┴──────────────┘
-                 │      │     console       │
-                 │      └────────────────────┘
-                 │
-        ┌────────▼────────┐
-        │   Program Ends    │
-        └───────────────────┘
-```
+```mermaid
+flowchart TD
 
+A([Start Program])
+-->B[Initialize Supermarket System]
+
+B-->C[Load Products & Inventory]
+
+C-->D[Display Main Menu]
+
+D-->E{User Choice}
+
+E-->F[Product Management]
+F-->D
+
+E-->G[Search Products]
+G-->D
+
+E-->H[Shopping Cart]
+H-->D
+
+E-->I[Checkout & Receipt]
+I-->D
+
+E-->J[Sales Reports]
+J-->D
+
+E-->K[Stock Reports]
+K-->D
+
+E-->L[Exit]
+
+L-->M([Program Ends])
+```
 ---
 
 ## 🖼️ Screenshots

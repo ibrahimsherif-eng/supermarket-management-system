@@ -366,24 +366,17 @@ L-->M([Program Ends])
 
 ---
 
-## 📊 Performance
+## 📊 Performance & Algorithm Complexity
 
-Every core operation is implemented with an explicit, documented complexity target:
-
-| Operation | Complexity | Structure |
-|---|---|---|
-| Add item to cart | O(n) | Linked List traversal |
-| Remove item from cart | O(n) | Linked List traversal |
-| Undo last action | O(1) pop + O(n) reversal | Stack |
-| Enqueue to cashier | O(1) | Queue |
-| Dequeue from cashier | O(n) | Queue (list-backed) |
-| Product search (name / barcode) | **O(log n)** | Binary Search |
-| Sort by expiry | **O(n log n)** | Merge Sort |
-| Top-N best sellers | O(k log n) | Max-Heap |
-| Nearest expiry (peek) | **O(1)** | Min-Heap |
-| Assign customer to shortest queue | **O(log c)** | Min-Heap |
-
-At the scale the project targets — a boutique inventory and a handful of concurrent shoppers — every operation completes effectively instantly; the complexity guarantees matter for demonstrating correct algorithmic reasoning and would continue to hold at much larger catalog sizes.
+| 🧩 Algorithm | ⚡ Complexity | 🎯 Used For |
+|--------------|-------------|------------|
+| 🔗 Linked List | **O(n)** | Shopping Cart Operations |
+| ↩️ Stack | **O(1)** | Undo Last Action |
+| 👥 Queue | **O(1)** | Cashier Queue |
+| 🔍 Binary Search | **O(log n)** | Product Lookup |
+| 🔀 Merge Sort | **O(n log n)** | Expiry Date Sorting |
+| 📈 Max Heap | **O(k log n)** | Top Selling Products |
+| 📉 Min Heap | **O(1)** | Nearest Expiry Detection |
 
 ---
 

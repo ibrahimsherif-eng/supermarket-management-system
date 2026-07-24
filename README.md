@@ -440,49 +440,21 @@ Please keep pull requests focused and well-described. Bug reports and feature re
 
 ## 📄 License
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
-
-```
-MIT License
-
-Copyright (c) 2026 [Your Name]
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, subject to the following conditions: ...
-```
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
 ## 👤 Author
 
-<div align="center">
+**Ibrahim Sherif**
+*Machine Learning Engineer*
 
-**[Your Name]**
+- GitHub: [@ibrahimsherif-eng](https://github.com/ibrahimsherif-eng)
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/your-username)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-profile)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your-email@example.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://your-portfolio.dev)
-
-</div>
-
----
-
-## ⭐ Support
-
-If this project helped you understand data structures a little better, or you'd simply like to see it grow — **consider giving it a star**! ⭐
-
-It helps others discover the project and motivates continued development.
-
----
+Built as a graduation project for the **Design and Analysis of Algorithms**.
 
 <div align="center">
 
-Made with ☕ and a genuine love for clean data structures.
-
-**[⬆ Back to Top](#-freshmart--supermarket-management-system)**
+⭐ If you found this project useful, consider giving it a star!
 
 </div>

@@ -33,17 +33,21 @@
 
 <div align="center">
 
-| Main Menu | Product Inventory | Receipt & Checkout |
+| Main Menu | Products | Shopping Cart |
 |:---:|:---:|:---:|
-| ![Main Menu](assets/home.png) | ![Inventory](assets/inventory.png) | ![Billing](assets/billing.png) |
+| ![Main Menu](assets/home.png) | ![Products](assets/products.png) | ![Shopping Cart](assets/cart.png) |
 
-| Cashier Queues | Top-Selling Report |
+| Checkout | Cashier Queue | Product Search |
+|:---:|:---:|:---:|
+| ![Checkout](assets/checkout.png) | ![Cashier Queue](assets/cashier.png) | ![Product Search](assets/search.png) |
+
+| Sales Report | Expiry Report |
 |:---:|:---:|
-| ![Cashier Status](assets/menu.png) | ![Sales Report](assets/report.png) |
+| ![Sales Report](assets/reports.png) | ![Expiry Report](assets/expiry.png) |
 
 </div>
 
-> 📷 *Screenshots above are placeholders — drop your own terminal captures into an `assets/` folder using the same filenames to bring this section to life.*
+> 📷 *Screenshots above are placeholders — drop your own terminal captures into the `assets/` folder using the same filenames to bring this section to life.*
 
 ---
 
@@ -65,6 +69,7 @@
 - 📄 [License](#-license)
 - 👨‍💻 [Author](#-author)
 - ⭐ [Support](#-support)
+
 ---
 
 ## 🧭 About The Project
@@ -166,10 +171,14 @@ FreshMart-Supermarket-System/
 ├── assets/                   # Screenshots used in this README (add your own)
 │   ├── logo.png
 │   ├── home.png
-│   ├── menu.png
-│   ├── inventory.png
-│   ├── billing.png
-│   └── report.png
+│   ├── products.png
+│   ├── cart.png
+│   ├── checkout.png
+│   ├── cashier.png
+│   ├── search.png
+│   ├── reports.png
+│   ├── expiry.png
+│   └── workflow.png
 │
 ├── LICENSE
 └── README.md
@@ -328,13 +337,17 @@ Every menu option loops back to the main menu automatically, so a full shopping 
 
 <div align="center">
 
-| Screen | Preview |
-|---|---|
-| **Main Menu** | ![Main Menu](assets/home.png) |
-| **Add / View Products** | ![Inventory](assets/inventory.png) |
-| **Shopping Cart & Checkout** | ![Billing](assets/billing.png) |
-| **Cashier Queue Status** | ![Cashier Status](assets/menu.png) |
-| **Top-Selling Report** | ![Report](assets/report.png) |
+| Screen | Description | Preview |
+|---|---|---|
+| **Main Menu** | The central navigation hub, listing all 14 features alongside a live "customers shopping" status bar. | ![Main Menu](assets/home.png) |
+| **Product Inventory** | The full product catalog, displayed as a clean, aligned console table with live near-expiry flags. | ![Products](assets/products.png) |
+| **Shopping Cart** | A customer's active cart — linked-list-backed — showing per-item quantity, unit price, and running subtotal. | ![Shopping Cart](assets/cart.png) |
+| **Checkout & Receipt** | The itemized receipt, cash payment prompt, and automatic change calculation at the point of sale. | ![Checkout](assets/checkout.png) |
+| **Cashier Queue** | A live view of every register's FIFO line, split across Fast and Regular lanes with customer order numbers. | ![Cashier Queue](assets/cashier.png) |
+| **Binary Search Results** | Instant product lookup by name or barcode, resolved in O(log n) against the sorted catalog index. | ![Product Search](assets/search.png) |
+| **Top Selling Products Report** | The max-heap-powered leaderboard ranking products by cumulative units sold. | ![Sales Report](assets/reports.png) |
+| **Near Expiry Products Report** | The min-heap-powered report surfacing which products are closest to spoiling. | ![Expiry Report](assets/expiry.png) |
+| **Application Workflow** | Overall supermarket workflow showing how customers, inventory, carts, checkout, queues, and reports interact. | ![Application Workflow](assets/workflow.png) |
 
 </div>
 
@@ -455,5 +468,15 @@ Built as a graduation project for the **Design and Analysis of Algorithms**.
 <div align="center">
 
 ⭐ If you found this project useful, consider giving it a star!
+
+</div> 
+
+---
+
+<div align="center">
+
+Made with ☕ and a genuine love for clean data structures.
+
+**[⬆ Back to Top](#-freshmart--supermarket-management-system)**
 
 </div>

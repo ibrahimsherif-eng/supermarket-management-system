@@ -63,34 +63,58 @@ On first launch, the app automatically creates its SQLite database, seeds it wit
 
 ---
 
+---
+
 ## 🔄 Application Workflow
 
+The diagram below illustrates the complete user journey through the Supermarket Management System, from launching the application to completing customer or employee workflows.
+
+```mermaid
+flowchart TB
+
+A([🚀 Launch Application])
+B{👤 Choose User Type}
+
+A --> B
+
+%% Customer
+subgraph Customer["🛍️ Customer Journey"]
+direction TB
+
+C1[🔐 Login / Sign Up]
+C2[🛒 Browse Products]
+C3[🛍️ Shopping Cart]
+C4[💳 Checkout]
+C5[📦 Order History]
+
+C1 --> C2 --> C3 --> C4 --> C5
+
+end
+
+%% Employee
+subgraph Employee["👨‍💼 Employee Journey"]
+direction TB
+
+E1[🔐 Employee Login]
+E2[📊 Dashboard]
+
+E2 --> E3[📦 Products]
+E2 --> E5[💳 POS]
+E2 --> E7[📈 Reports]
+
+E3 --> E4[📋 Inventory]
+E5 --> E6[🧾 Orders]
+E7 --> E8[⚙️ Settings]
+
+E1 --> E2
+
+end
+
+B --> C1
+B --> E1
+
+C4 -. Shared Order Processing .-> E6
 ```
- Launch App
-     │
-     ▼
- Choose User Type ──────────────┐
-     │                          │
-     ▼                          ▼
- Customer Login/Signup      Employee Login
-     │                          │
-     ▼                          ▼
- Browse Products           Role-based Dashboard
-     │                          │
-     ▼                          ▼
- Add to Cart (Undo Stack)   Products / Inventory
-     │                          │
-     ▼                          ▼
- Place Order  ◄──── shared ────►  POS Checkout (Cart → Discount → Tax → Payment → Receipt)
-     │                          │
-     ▼                          ▼
- Order History              Orders / Reports / Settings
-```
-
-Every checkout — whether from the customer storefront or the employee POS screen — flows through the same `OrderService`: it records the order and its line items, deducts stock, logs the sale, and stores the payment, keeping both journeys consistent with a single source of truth.
-
-The sections below walk through the application exactly as a user would experience it, screen by screen.
-
 ---
 
 ## 🚪 Welcome Screen

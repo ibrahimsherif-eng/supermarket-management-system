@@ -20,33 +20,33 @@
 
 ## 📑 Table of Contents
 
-- [Overview](#-overview)
-- [Application Workflow](#-application-workflow)
-- [Welcome Screen](#-welcome-screen)
-- [Authentication](#-authentication)
-- [Dashboard](#-dashboard)
-- [Product Management](#-product-management)
-- [Inventory Management](#-inventory-management)
-- [Point of Sale (POS)](#-point-of-sale-pos)
-- [Orders](#-orders)
-- [Reports](#-reports)
-- [Customers](#-customers)
-- [Employees](#-employees)
-- [Suppliers](#-suppliers)
-- [Settings](#-settings)
-- [Customer Storefront](#-customer-storefront)
-- [Algorithms & Data Structures](#-algorithms--data-structures)
-- [Architecture](#-architecture)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Installation](#-installation)
-- [Usage](#-usage)
-- [Database Design](#-database-design)
-- [Future Improvements](#-future-improvements)
-- [License](#-license)
-- [Author](#-author)
-
----
+- 🌟 [Overview](#-overview)
+- 🔄 [Application Workflow](#-application-workflow)
+- 👋 [Welcome Screen](#-welcome-screen)
+- 🔐 [Authentication](#-authentication)
+- 📊 [Dashboard](#-dashboard)
+- 📦 [Product Management](#-product-management)
+- 📋 [Inventory Management](#-inventory-management)
+- 🛒 [Point of Sale (POS)](#-point-of-sale-pos)
+- 📑 [Orders](#-orders)
+- 📈 [Reports](#-reports)
+- 👥 [Customers](#-customers)
+- 👨‍💼 [Employees](#-employees)
+- 🚚 [Suppliers](#-suppliers)
+- ⚙️ [Settings](#-settings)
+- 🏪 [Customer Storefront](#-customer-storefront)
+- 🧠 [Algorithms & Data Structures](#-algorithms--data-structures)
+- 🏛️ [Architecture](#-architecture)
+- 💻 [Tech Stack](#-tech-stack)
+- 📂 [Project Structure](#-project-structure)
+- 🚀 [Installation](#-installation)
+- ▶️ [Usage](#-usage)
+- 🗄️ [Database Design](#-database-design)
+- 🚧 [Future Improvements](#-future-improvements)
+- 📜 [License](#-license)
+- 👨‍💻 [Author](#-author)
+  
+  ---
 
 ## 🧭 Overview
 
@@ -432,8 +432,22 @@ This repository does not yet include a `LICENSE` file. Add one (e.g. the MIT Lic
 
 ---
 
-## 👤 Author
+<div align="center">
 
-**Ibrahim Sherif**
-Artificial Intelligence Engineering Student
+# Ibrahim Sherif
 
+### Machine Learning Engineer
+
+<a href="https://github.com/ibrahimsherif-eng">
+<img src="https://img.shields.io/badge/GitHub-@ibrahimsherif--eng-181717?style=for-the-badge&logo=github">
+</a>
+
+<img src="https://img.shields.io/badge/Machine%20Learning-Project-orange?style=for-the-badge">
+
+🎓 Graduation Project • University Machine Learning Course
+
+⭐ If you enjoyed this project, leave a Star!
+
+</div>
+
+---

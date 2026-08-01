@@ -1,465 +1,439 @@
 <div align="center">
 
-<p align="center">
-  <img src="assets/logo.png" alt="FreshMart Supermarket System Logo" width="39%">
-</p>
+# 🛒 Supermarket Management System
 
-# 🛒 FreshMart — Supermarket Management System
+### A modern, role-aware desktop POS & inventory platform built with PySide6
 
-### A console-based supermarket simulation engineered on seven classic data structures & algorithms
+*From data structures coursework to a production-style commercial desktop application.*
 
-*Linked Lists · Stacks · Queues · Binary Search · Merge Sort · Min-Heaps · Max-Heaps — working together in one coherent retail workflow.*
-
-<br/>
-
-[![Python Version](https://img.shields.io/badge/python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](#-license)
-[![Platform](https://img.shields.io/badge/platform-cross--platform-lightgrey?style=for-the-badge)](#)
-[![Status](https://img.shields.io/badge/status-active-success?style=for-the-badge)](#)
-[![Last Commit](https://img.shields.io/github/last-commit/your-username/freshmart-supermarket-system?style=for-the-badge)](#)
-[![Stars](https://img.shields.io/github/stars/your-username/freshmart-supermarket-system?style=for-the-badge)](#)
-[![Forks](https://img.shields.io/github/forks/your-username/freshmart-supermarket-system?style=for-the-badge)](#)
-[![Issues](https://img.shields.io/github/issues/your-username/freshmart-supermarket-system?style=for-the-badge)](#)
-[![Pull Requests](https://img.shields.io/github/issues-pr/your-username/freshmart-supermarket-system?style=for-the-badge)](#)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-orange.svg?style=for-the-badge)](#-contributing)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PySide6](https://img.shields.io/badge/PySide6-Qt%20for%20Python-41CD52?style=for-the-badge&logo=qt&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Charts-11557C?style=for-the-badge&logo=python&logoColor=white)
+![Stars](https://img.shields.io/github/stars/your-username/your-repo?style=for-the-badge)
+![Forks](https://img.shields.io/github/forks/your-username/your-repo?style=for-the-badge)
+![Last Commit](https://img.shields.io/github/last-commit/your-username/your-repo?style=for-the-badge)
 
 </div>
 
-<br/>
+---
 
-> **Note:** Replace `your-username/freshmart-supermarket-system` in the badge URLs above with your actual GitHub `owner/repo` path once this project is pushed, so the badges render live data instead of placeholders.
+## 📑 Table of Contents
+
+- [Overview](#-overview)
+- [Application Workflow](#-application-workflow)
+- [Welcome Screen](#-welcome-screen)
+- [Authentication](#-authentication)
+- [Dashboard](#-dashboard)
+- [Product Management](#-product-management)
+- [Inventory Management](#-inventory-management)
+- [Point of Sale (POS)](#-point-of-sale-pos)
+- [Orders](#-orders)
+- [Reports](#-reports)
+- [Customers](#-customers)
+- [Employees](#-employees)
+- [Suppliers](#-suppliers)
+- [Settings](#-settings)
+- [Customer Storefront](#-customer-storefront)
+- [Algorithms & Data Structures](#-algorithms--data-structures)
+- [Architecture](#-architecture)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Installation](#-installation)
+- [Usage](#-usage)
+- [Database Design](#-database-design)
+- [Future Improvements](#-future-improvements)
+- [License](#-license)
+- [Author](#-author)
 
 ---
 
-## 📸 Project Preview
+## 🧭 Overview
 
-<div align="center">
+**Supermarket Management System** is a desktop application built with **PySide6 (Qt for Python)** and **SQLite** that simulates a real, commercial-grade supermarket: a point-of-sale checkout, product/inventory management, customer self-service ordering, and analytics reporting — all in one clean, dark-themed interface.
 
-| Main Menu | Products | Shopping Cart |
-|:---:|:---:|:---:|
-| ![Main Menu](assets/home.png) | ![Products](assets/products.png) | ![Shopping Cart](assets/cart.png) |
+The project started as a **Data Structures course assignment** (a CLI program built around a singly linked list, a stack, binary search, merge sort, and heaps) and was rebuilt into a full **role-based desktop application** on top of that same algorithmic core: the linked-list shopping cart, the LIFO undo stack, binary search, merge sort, and heap-based analytics are still the exact structures doing the work — just now wired to a real database and a graphical interface instead of a terminal.
 
-| Checkout | Cashier Queue | Product Search |
-|:---:|:---:|:---:|
-| ![Checkout](assets/checkout.png) | ![Cashier Queue](assets/cashier.png) | ![Product Search](assets/search.png) |
+The app supports **two independent user journeys**:
 
-| Sales Report | Expiry Report |
-|:---:|:---:|
-| ![Sales Report](assets/reports.png) | ![Expiry Report](assets/expiry.png) |
+- **Employees** (Admin / Manager / Cashier) get a full back-office dashboard: product catalog, point-of-sale checkout, order history, customer/employee/supplier directories, and visual reports.
+- **Customers** get a self-service storefront: browse products, manage a cart, place orders, and view order history.
 
-</div>
-
-> 📷 *Screenshots above are placeholders — drop your own terminal captures into the `assets/` folder using the same filenames to bring this section to life.*
-
----
-
-## 📖 Table of Contents
-
-- 🚀 [About The Project](#-about-the-project)
-- ✨ [Key Features](#-key-features)
-- 🛠️ [Built With](#-built-with)
-- 📂 [Project Structure](#-project-structure)
-- ⚙️ [Installation](#-installation)
-- 💻 [Usage](#-usage)
-- 🔄 [Application Workflow](#-application-workflow)
-- 🖼️ [Screenshots](#-screenshots)
-- 🚧 [Future Improvements](#-future-improvements)
-- ⚡ [Performance](#-performance)
-- 🔒 [Security](#-security)
-- 🧹 [Code Quality](#-code-quality)
-- 🤝 [Contributing](#-contributing)
-- 📄 [License](#-license)
-- 👨‍💻 [Author](#-author)
-- ⭐ [Support](#-support)
-
----
-
-## 🧭 About The Project
-
-**FreshMart** is a fully interactive, terminal-based Supermarket Management System written in pure Python. It simulates the real operational flow of a small supermarket — from stocking products and building customer carts, all the way to routing shoppers into checkout queues and printing a paid receipt with change.
-
-Unlike most beginner CLI projects, FreshMart wasn't built by picking whatever `list` or `dict` gets the job done fastest. It was deliberately engineered so that **every core operation is backed by the data structure best suited to it**:
-
-- A shopping cart is a genuine **linked list**, not a Python list in disguise.
-- Undo history is a real **stack**, driving a working command-reversal system.
-- Cashier lines are real **FIFO queues**, with fairness enforced by lowest-ID-first processing.
-- Product lookup is **binary search** over kept-sorted indexes — not a linear scan.
-- Expiry sorting is a hand-written **merge sort**, not `list.sort()`.
-- "Top sellers" and "nearest to expire" are backed by a **max-heap** and a **min-heap**, respectively.
-- Even cashier load-balancing — *which register gets the next customer* — is decided by a min-heap of queue lengths.
-
-**Why it was built:** to prove, with a believable end-to-end application rather than isolated toy examples, that classical data structures and algorithms aren't academic trivia — they're the right tool for real, everyday problems like "find this product fast" or "don't overload one cashier."
-
-**Who it's for:**
-- 🎓 Computer Science students studying **Data Structures & Algorithms**, looking for a reference implementation that goes beyond textbook pseudocode.
-- 👨‍💻 Developers who want a clean, dependency-free example of composing multiple custom data structures inside one Python application.
-- 🧑‍🏫 Instructors and reviewers evaluating a DSA course project with real, working, story-driven code.
-
-**Main objective:** deliver a single, runnable, zero-dependency Python program that a user can operate end-to-end — add stock, shop, undo mistakes, search, sort, check out, get change — while transparently demonstrating correct, complexity-aware use of seven fundamental data structures.
-
----
-
-## ✨ Key Features
-
-<div align="center">
-
-| Feature | Description | Data Structure / Algorithm |
-|---|---|---|
-| 🧾 **Product Management** | Add new products with barcode, name, price, stock, and expiry date; duplicate barcodes are automatically rejected. | Binary-search-backed catalog |
-| 📦 **Inventory Viewing** | Browse the full product catalog in a clean, aligned console table, including live "near expiry" flags. | Array / List |
-| 👤 **Customer Registration** | Register any number of simultaneous shoppers, each with an isolated cart and undo history. | Hash Map (`dict`) |
-| 🛍️ **Shopping Cart** | Add or remove items with live stock validation and automatic quantity merging for repeat products. | **Linked List** |
-| ↩️ **Undo Last Action** | Reverse the most recent cart action (add or remove) per customer, including partial-quantity removals. | **Stack (LIFO)** |
-| 🔎 **Product Search** | Instantly locate a product by name or barcode. | **Binary Search — O(log n)** |
-| 📅 **Sort by Expiry** | View the entire catalog ordered by soonest-to-expire, computed on demand. | **Merge Sort — O(n log n)** |
-| 🏆 **Top-Selling Report** | Rank products by cumulative units sold, refreshed after every sale. | **Max-Heap** |
-| ⏰ **Near-Expiry Report** | Instantly surface the products closest to spoiling. | **Min-Heap** |
-| 🧮 **Auto Cashier Assignment** | Routes each customer to Fast (≤10 items) or Regular (>10 items) lane, then to whichever cashier currently has the shortest line. | **Min-Heap Load Balancing** |
-| 🚶 **FIFO Checkout Processing** | Serves customers strictly in arrival order at each register. | **Queue (FIFO)** |
-| 🧾 **Receipt Generation** | Prints an itemized receipt with subtotal per line and a grand total. | — |
-| 💵 **Payment & Change Calculation** | Accepts cash input, validates sufficiency, and computes change automatically. | Input validation loop |
-| 📊 **Live Cashier Status Board** | Displays every register's queue, customer order, and totals across both lanes. | Queue traversal |
-| 🛡️ **Input Validation & Error Handling** | Guards every numeric/text entry point against empty, negative, or non-numeric input. | `try/except`, guard clauses |
-| 🖥️ **Interactive Menu System** | A single, self-clearing menu loop dispatches all 14 features by number. | Dynamic dispatch (`getattr`) |
-
-</div>
-
-> ℹ️ **Honesty note:** this build is intentionally scoped to what's implemented — there is currently **no login/authentication system**, **no file or database persistence** (all state lives in memory for the duration of one run), and **no discount engine**. These are called out explicitly in [Future Improvements](#-future-improvements) rather than claimed here.
-
----
-
-## 🛠️ Built With
-
-<div align="center">
-
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-
-</div>
-
-This project is built with **pure Python** and the **standard library only** — no third-party packages, no `requirements.txt` needed:
-
-| Module | Purpose |
-|---|---|
-| `heapq` | Powers the max-heap (top sellers), min-heap (nearest expiry), and the min-heap-based cashier load-balancing. |
-| `os` | Clears the terminal screen cross-platform (`cls` on Windows, `clear` on Unix-like systems) between menu redraws. |
-| `datetime` (`date`, `timedelta`) | Models real product expiry dates, computes days-remaining, and timestamps receipts. |
-
-Zero external dependencies means the project runs on any machine with a standard Python 3 installation — nothing to `pip install`.
-
----
-
-## 🗂️ Project Structure
-
-The current codebase lives as a single, well-organized Python source file (originally authored inside a Jupyter Notebook cell), structured top-to-bottom as reusable blocks:
-
-```
-FreshMart-Supermarket-System/
-│
-├── supermarket.py           # Full application source (entry point at the bottom)
-│   │
-│   ├── Print Helpers          → divider(), header(), success(), error(), info(), warn(), clear()
-│   ├── Product                → core data model for a catalog item
-│   ├── CartNode / ShoppingCart→ Linked List implementation of the shopping cart
-│   ├── Stack                  → generic LIFO used for undo history & bill reversal
-│   ├── Customer                → bundles a cart + an undo stack per shopper
-│   ├── CashierQueue            → FIFO queue for a single register
-│   ├── CashierManager          → owns all registers + min-heap load balancing
-│   ├── Inventory                → product catalog, binary search, merge sort
-│   ├── TopSalesHeap             → max-heap for best-selling products
-│   ├── ExpiryHeap                → min-heap for soonest-to-expire products
-│   ├── SupermarketSystem         → top-level controller + interactive menu loop
-│   └── if __name__ == "__main__" → application entry point
-│
-├── assets/                   # Screenshots used in this README (add your own)
-│   ├── logo.png
-│   ├── home.png
-│   ├── products.png
-│   ├── cart.png
-│   ├── checkout.png
-│   ├── cashier.png
-│   ├── search.png
-│   ├── reports.png
-│   ├── expiry.png
-│   └── workflow.png
-│
-├── LICENSE
-└── README.md
-```
-
-> 🧩 **Suggested modularization:** for larger contributions, consider splitting `supermarket.py` into `models.py`, `cart.py`, `stack.py`, `queue_.py`, `inventory.py`, `heaps.py`, `customer.py`, and `system.py` — see [Future Improvements](#-future-improvements).
-
----
-
-## ⚙️ Installation
-
-FreshMart has **zero external dependencies**, so setup takes less than a minute.
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/your-username/freshmart-supermarket-system.git
-cd freshmart-supermarket-system
-```
-
-### 2. Create a virtual environment *(optional, but recommended)*
-
-```bash
-python -m venv venv
-```
-
-### 3. Activate the environment
-
-```bash
-# Windows
-venv\Scripts\activate
-
-# macOS / Linux
-source venv/bin/activate
-```
-
-### 4. Install dependencies
-
-```bash
-# None required — the project uses only the Python standard library.
-```
-
-### 5. Run the project
-
-```bash
-python supermarket.py
-```
-
-> ✅ Requires **Python 3.9+**. No `pip install` step is necessary.
-
----
-
-## 🚀 Usage
-
-On launch, FreshMart automatically pre-loads 12 realistic demo products (Milk, Bread, Cheese, Eggs, and more) so you can start exploring immediately — no manual setup required.
-
-```
-==============================================================
-    FreshMart Supermarket  -  Management System
-==============================================================
-  Customers shopping: None
---------------------------------------------------------------
-  [ 1]  Add new product
-  [ 2]  View all products
-  [ 3]  Add new customer
-  [ 4]  Add item(s) to cart
-  [ 5]  Remove item(s) from cart
-  [ 6]  View customer cart
-  [ 7]  Undo last cart action       [Stack]
-  [ 8]  Search product              [Binary Search]
-  [ 9]  Sort products by expiry     [Merge Sort]
-  [10]  Show top selling products   [Max-Heap]
-  [11]  Show products near expiry   [Min-Heap]
-  [12]  Checkout customer           [Auto-Assign + Payment]
-  [13]  Process next in queue       [FIFO Cashier Processing]
-  [14]  Cashier status              [Queue Display]
-  [ 0]  Exit
---------------------------------------------------------------
-```
-
-### Example walkthrough
-
-```text
-Enter option: 3
-  Customer name: Mona
-  [OK] Customer 'Mona' has been added successfully.
-
-Enter option: 4
-  → Search "Milk 1L", quantity 1  → added to cart
-  → Search "Bread Loaf", quantity 1 → added to cart
-
-Enter option: 12
-  → Mona has 2 items → routed to Fast Checkout, Cashier 1
-
-Enter option: 13
-  → Select lane [1] Fast Checkout
-  → Prints itemized receipt, prompts for cash, prints change
-  → "Thank you for shopping with us, Mona!"
-```
-
-Every menu option loops back to the main menu automatically, so a full shopping session — registration → cart building → checkout — takes just a handful of keystrokes.
+On first launch, the app automatically creates its SQLite database, seeds it with realistic demo data (products, customers, employees, suppliers, and thousands of historical orders), and provisions a default administrator account — so it's ready to explore in seconds.
 
 ---
 
 ## 🔄 Application Workflow
 
-```mermaid
-flowchart TD
-
-A([Start Program])
--->B[Initialize Supermarket System]
-
-B-->C[Load Products & Inventory]
-
-C-->D[Display Main Menu]
-
-D-->E{User Choice}
-
-E-->F[Product Management]
-F-->D
-
-E-->G[Search Products]
-G-->D
-
-E-->H[Shopping Cart]
-H-->D
-
-E-->I[Checkout & Receipt]
-I-->D
-
-E-->J[Sales Reports]
-J-->D
-
-E-->K[Stock Reports]
-K-->D
-
-E-->L[Exit]
-
-L-->M([Program Ends])
 ```
+ Launch App
+     │
+     ▼
+ Choose User Type ──────────────┐
+     │                          │
+     ▼                          ▼
+ Customer Login/Signup      Employee Login
+     │                          │
+     ▼                          ▼
+ Browse Products           Role-based Dashboard
+     │                          │
+     ▼                          ▼
+ Add to Cart (Undo Stack)   Products / Inventory
+     │                          │
+     ▼                          ▼
+ Place Order  ◄──── shared ────►  POS Checkout (Cart → Discount → Tax → Payment → Receipt)
+     │                          │
+     ▼                          ▼
+ Order History              Orders / Reports / Settings
+```
+
+Every checkout — whether from the customer storefront or the employee POS screen — flows through the same `OrderService`: it records the order and its line items, deducts stock, logs the sale, and stores the payment, keeping both journeys consistent with a single source of truth.
+
+The sections below walk through the application exactly as a user would experience it, screen by screen.
+
 ---
 
-## 🖼️ Screenshots
+## 🚪 Welcome Screen
 
-<div align="center">
+The first screen a user sees never assumes a role. Instead, it asks **"Choose User Type"** — Customer or Employee — and routes to a completely independent login flow for each. This keeps the customer-facing storefront and the internal management system cleanly separated from the very first click.
 
-| Screen | Description | Preview |
+![Welcome](images/welcome.png)
+
+---
+
+## 🔐 Authentication
+
+Both journeys start with a dedicated login screen (`ui/login_screen.py`):
+
+- **Employee login** authenticates against the `users` → `employees` tables and grants access to the full back-office dashboard.
+- **Customer login** authenticates against the `users` → `customers` tables and grants access to the self-service storefront.
+- Passwords are never stored in plain text — they're hashed with **SHA-256** (`database/db_manager.hash_password`) before being written to or compared against the database.
+- New customers can self-register through a **sign-up dialog** (`ui/signup_screen.py`), which validates required fields and rejects usernames that are already taken.
+- A default **administrator account** is automatically provisioned the first time the database is created, so the app is usable immediately after installation.
+
+![Login](images/login.png)
+
+---
+
+## 📊 Dashboard
+
+The employee dashboard (`ui/employee/dashboard_page.py`) is the landing page after an employee logs in, giving an at-a-glance view of the whole store:
+
+- **KPI cards**: today's sales, monthly revenue, active product count, customer count, order count, employee count, and low-stock item count — all queried live from the database via `ReportService`.
+- **Statistics chart**: a 14-day sales trend rendered with Matplotlib.
+- **Quick visibility into recent activity**: a table of the 15 most recent orders with invoice number, customer, date, and total.
+- **Navigation**: the role-aware sidebar (shared by every employee page) provides one-click access to Products, POS, Orders, Customers, Employees, Suppliers, Reports, and Settings.
+
+![Dashboard](images/dashboard.png)
+
+---
+
+## 📦 Product Management
+
+The Products page (`ui/employee/products_page.py`) is where the catalog is maintained:
+
+- **Add Product** — a dialog captures barcode, name, category, price, stock, reorder level, and expiry date.
+- **Edit Product** — the same dialog pre-filled with the selected product's data.
+- **Delete Product** — a confirmation-guarded **soft delete** (`is_active = 0`) that keeps historical orders intact instead of breaking referential integrity.
+- **Search** — matches by product name or barcode using a **binary search** over the catalog pre-sorted by name, falling back to a substring match if there's no exact hit.
+- **Categories** — every product is linked to a category (`categories` table), seeded with realistic grocery categories (Dairy, Bakery, Beverages, etc.).
+- **Sorting views** — alphabetical, expiry date (merge sort), top-selling (max-heap), near-expiry (min-heap), and low-stock.
+- **Validation** — a live `OK` / `Low stock` status column driven by each product's configured reorder level.
+
+![Product Management](images/product_management.png)
+
+---
+
+## 📉 Inventory Management
+
+Inventory isn't a separate screen in this project — stock control is built directly into the Product Management page and its underlying `ProductService`:
+
+- **Stock quantities** are tracked per product and automatically decremented on every completed sale (POS or customer checkout).
+- **Low stock** items are surfaced through a dedicated filter (`stock <= reorder_level`) and flagged with a red **"Low stock"** status in the table.
+- **Stock updates** happen transactionally as part of checkout — every line item in an order reduces the corresponding product's stock and increments its sales counter.
+- **Expiry tracking**: every product carries an expiry date, sortable via merge sort and queryable through the near-expiry min-heap view for proactive restocking.
+
+*(Shown on the same screen as Product Management above — there is currently no dedicated Inventory screen; see [Future Improvements](#-future-improvements).)*
+
+![Product Management](images/product_management.png)
+
+---
+
+## 💳 Point of Sale (POS)
+
+The POS screen (`ui/employee/pos_page.py`) is a complete in-store checkout workflow:
+
+- **Product selection** — search by barcode or name; matching results populate a table with an "Add" action per row, and out-of-stock products are blocked from being added.
+- **Cart** — built on the original **linked-list `ShoppingCart`**; adding an already-present product increments its quantity instead of duplicating the row.
+- **Quantity editing** — quantities accumulate as items are re-added; individual lines can be removed outright.
+- **Undo** — a LIFO **`Stack`** records every add/remove so the last cart action can be reversed with one click.
+- **Discounts** — a configurable discount percentage is applied to the subtotal before tax.
+- **Tax** — a fixed **14% VAT** is calculated automatically on the discounted subtotal.
+- **Payment** — a payment method selector (cash / card / wallet) and an editable "amount paid" field that computes change due.
+- **Receipt generation** — checkout produces an itemized, on-screen text receipt showing the invoice number, line items, subtotal, discount, tax, total, and change.
+
+![POS](images/pos.png)
+
+---
+
+## 🧾 Orders
+
+The Orders page (`ui/employee/orders_page.py`) lists every completed transaction — invoice number, customer, employee, date, status, and total — sourced from the same `orders` table populated by both the POS screen and the customer storefront checkout.
+
+![Sales](images/sales.png)
+
+---
+
+## 📈 Reports
+
+The Reports page (`ui/employee/reports_page.py`) provides four Matplotlib visualizations pulled live from `ReportService`:
+
+- **Monthly revenue** — a bar chart of the last 12 months.
+- **Best-selling products** — a horizontal bar chart of top units sold.
+- **Revenue by category** — a pie chart breakdown across product categories.
+- **Top customers by spend** — a horizontal bar chart ranking customers by total spend.
+
+![Reports](images/reports.png)
+
+---
+
+## 👥 Customers
+
+The Customers page (`ui/employee/customers_page.py`) is a searchable directory of every registered customer, showing name, phone, email, loyalty points, and join date — filterable by name as you type.
+
+![Customers](images/customers.png)
+
+---
+
+## 🪪 Employees
+
+The Employees page (`ui/employee/employees_page.py`) lists every staff member with their position, phone, email, and hire date, giving managers a quick roster view.
+
+![Employees](images/employees.png)
+
+---
+
+## 🚚 Suppliers
+
+The Suppliers page (`ui/employee/suppliers_page.py`) lists every supplier on file — company name, contact person, phone, and email — for quick reference when restocking.
+
+![Suppliers](images/suppliers.png)
+
+---
+
+## ⚙️ Settings
+
+The Settings page (`ui/employee/settings_page.py`) covers store-level administration:
+
+- **Backup** — exports the live SQLite database to a chosen `.db` file.
+- **Restore** — guided restore: select a backup file, then follow the on-screen instructions to replace the active database file and restart the app.
+- **User accounts** — a read-only table of every user, their role, and active status.
+
+![Settings](images/settings.png)
+
+---
+
+## 🛍️ Customer Storefront
+
+Customers get their own dedicated experience, entirely separate from the employee dashboard:
+
+- **Browse** (`ui/customer/browse_page.py`) — search and filter the catalog by category.
+- **Cart** (`ui/customer/cart_page.py`) — the same linked-list `ShoppingCart` and undo `Stack` used by the POS screen, adapted for self-service checkout with automatic 14% tax.
+- **Order History** (`ui/customer/orders_page.py`) — every past order placed by the logged-in customer.
+- **Profile** (`ui/customer/profile_page.py`) — the customer's own contact details and loyalty points.
+
+![Customer Storefront](images/customer_browse.png)
+
+---
+
+## 🧠 Algorithms & Data Structures
+
+This project's roots are a Data Structures course assignment, and those original structures are still exactly what powers the application today — they weren't replaced, just connected to a real UI and database. All of them live in [`models/data_structures.py`](models/data_structures.py).
+
+| Structure / Algorithm | Where it's used | Time Complexity |
 |---|---|---|
-| **Main Menu** | The central navigation hub, listing all 14 features alongside a live "customers shopping" status bar. | ![Main Menu](assets/home.png) |
-| **Product Inventory** | The full product catalog, displayed as a clean, aligned console table with live near-expiry flags. | ![Products](assets/products.png) |
-| **Shopping Cart** | A customer's active cart — linked-list-backed — showing per-item quantity, unit price, and running subtotal. | ![Shopping Cart](assets/cart.png) |
-| **Checkout & Receipt** | The itemized receipt, cash payment prompt, and automatic change calculation at the point of sale. | ![Checkout](assets/checkout.png) |
-| **Cashier Queue** | A live view of every register's FIFO line, split across Fast and Regular lanes with customer order numbers. | ![Cashier Queue](assets/cashier.png) |
-| **Binary Search Results** | Instant product lookup by name or barcode, resolved in O(log n) against the sorted catalog index. | ![Product Search](assets/search.png) |
-| **Top Selling Products Report** | The max-heap-powered leaderboard ranking products by cumulative units sold. | ![Sales Report](assets/reports.png) |
-| **Near Expiry Products Report** | The min-heap-powered report surfacing which products are closest to spoiling. | ![Expiry Report](assets/expiry.png) |
-| **Application Workflow** | Overall supermarket workflow showing how customers, inventory, carts, checkout, queues, and reports interact. | ![Application Workflow](assets/workflow.png) |
+| **Linked List** (`CartNode` / `ShoppingCart`) | Backs every shopping cart in the app — both the employee **POS cart** and the customer **storefront cart** (`services/cart_service.py`) | `add_item` / `remove_item`: **O(n)** · `total_price` / `item_count`: **O(n)** |
+| **Stack** (LIFO) | Undoes the last cart action (add/remove) on both the POS screen and the customer cart page | `push` / `pop` / `peek`: **O(1)** |
+| **Binary Search** (`binary_search_by_name`) | Exact-match product lookup by name during catalog search (`ProductService.search`), over a list pre-sorted by name | **O(log n)** search on an **O(n log n)** pre-sort |
+| **Merge Sort** (`merge_sort_by_expiry`) | Sorts the product catalog by expiry date for the "Expiry date" view on the Products page | **O(n log n)**, stable |
+| **Max-Heap** (`heapq.nlargest` in `top_selling`) | Powers the "Top selling (Max-Heap)" product view and the dashboard's best-selling-products chart | **O(n + k log n)** for the top *k* items |
+| **Min-Heap** (`heapq.nsmallest` in `nearest_expiry`) | Powers the "Near expiry (Min-Heap)" product view, surfacing stock closest to its expiry date | **O(n + k log n)** for the closest *k* items |
 
-</div>
-
-> Add screenshots to the `assets/` folder using the filenames above to populate this gallery.
+> Where *n* is the number of products and *k* is the number of results requested (e.g. top 10).
+>
+> This project does not currently implement a Queue or a custom Hash Table — Python's built-in `dict` (a hash table under the hood) is used for simple lookups, but there's no bespoke hash-table or queue implementation in the codebase.
 
 ---
 
-## 🔮 Future Improvements
+## 🏛 Architecture
 
-<details>
-<summary><strong>Click to expand the roadmap</strong></summary>
+The application follows a simple, strict **layered architecture** — the UI never talks to the database directly, and the original coursework algorithms are isolated in their own layer so they can be reused by any service.
 
-<br/>
+```mermaid
+flowchart LR
+    subgraph UI["🎨 ui/ — Presentation"]
+        Welcome[Welcome Screen]
+        Login[Login / Signup]
+        MainWindow[Main Window & Sidebar]
+        EmployeePages[Employee Pages]
+        CustomerPages[Customer Pages]
+    end
 
-- [ ] 💾 **Persistence layer** — save/restore inventory and sales history via JSON or SQLite so data survives restarts.
-- [ ] 🔐 **Authentication** — add a lightweight cashier/manager login and role-based menu access.
-- [ ] 🏷️ **Discount engine** — support percentage or fixed-amount discount codes applied at checkout.
-- [ ] ⚡ **O(1) queue operations** — swap the list-based `CashierQueue` for `collections.deque` to eliminate O(n) `dequeue()` calls.
-- [ ] 🧱 **Modular package layout** — split the single source file into `models/`, `structures/`, and `system/` modules (see [Project Structure](#-project-structure)).
-- [ ] ✅ **Automated test suite** — unit tests for the linked list, stack, queue, binary search, and merge sort implementations.
-- [ ] 🧠 **Centralized validation** — move field checks (e.g. non-negative price) into model constructors so every creation path is protected.
-- [ ] 📈 **Exportable sales reports** — CSV/PDF export of top-sellers and revenue summaries.
-- [ ] 🖥️ **Optional GUI** — a Tkinter or PyQt front end reusing the same backend classes.
+    subgraph Services["⚙️ services/ — Business Logic"]
+        Auth[AuthService]
+        ProductSvc[ProductService]
+        CartSvc[CartSession]
+        OrderSvc[OrderService]
+        ReportSvc[ReportService]
+    end
 
-</details>
+    subgraph Models["🧠 models/ — Algorithms"]
+        DS[data_structures.py<br/>Linked List · Stack · Binary Search · Merge Sort · Heaps]
+    end
 
----
+    subgraph DB["🗄️ database/ — Persistence"]
+        DBManager[DatabaseManager]
+    end
 
-## 📊 Performance & Algorithm Complexity
+    SQLite[("SQLite<br/>supermarket.db")]
 
-| 🧩 Algorithm | ⚡ Complexity | 🎯 Used For |
-|--------------|-------------|------------|
-| 🔗 Linked List | **O(n)** | Shopping Cart Operations |
-| ↩️ Stack | **O(1)** | Undo Last Action |
-| 👥 Queue | **O(1)** | Cashier Queue |
-| 🔍 Binary Search | **O(log n)** | Product Lookup |
-| 🔀 Merge Sort | **O(n log n)** | Expiry Date Sorting |
-| 📈 Max Heap | **O(k log n)** | Top Selling Products |
-| 📉 Min Heap | **O(1)** | Nearest Expiry Detection |
+    UI --> Services
+    Services --> Models
+    Services --> DB
+    DB --> SQLite
+```
 
----
+- **`ui/`** — PySide6 widgets and pages only. No SQL, no business rules — pages call into `services/` and render what comes back. `MainWindow` is a single, role-aware shell that swaps its sidebar and page set based on whether a Customer or Employee logged in.
+- **`services/`** — All business logic: authentication, checkout math (discount → tax → total), stock deduction, and report aggregation. Services are what the UI depends on.
+- **`models/`** — The algorithmic core described above. Services use these structures (e.g. `OrderService`/`CartSession` operate on a `ShoppingCart` linked list) instead of plain lists or dicts.
+- **`database/`** — `DatabaseManager` owns the single SQLite connection, schema bootstrap, and default-admin provisioning. Every service goes through it — nothing else touches `sqlite3` directly.
+- **`config/`** — Centralized constants (paths, tax rate, seed volumes) consumed across every layer.
 
-## 🛡️ Security
-
-As a single-operator console simulation, FreshMart focuses its safeguards on **data integrity and crash prevention** rather than network or multi-user security:
-
-**Implemented:**
-- ✅ Numeric input is wrapped in `try/except` to prevent crashes on malformed entries (letters where a number is expected, etc.).
-- ✅ Negative price/stock values are rejected at entry.
-- ✅ Duplicate barcodes and duplicate customer names are detected and blocked.
-- ✅ Quantity requests exceeding available stock are rejected before mutating the cart.
-- ✅ Menu selections are range-checked before indexing into any list, preventing out-of-bounds errors.
-
-**Not yet implemented (see [Future Improvements](#-future-improvements)):**
-- ⚠️ No authentication — anyone with terminal access has full operator privileges.
-- ⚠️ No persistence layer, so there is no data-at-rest to secure (and no audit trail either).
+This separation means, for example, that the POS checkout screen and the customer checkout screen both call the exact same `OrderService.checkout()` — the business logic only exists in one place.
 
 ---
 
-## 🧹 Code Quality
+## 🧰 Tech Stack
 
-FreshMart follows a clear **separation of concerns**:
-
-- **Presentation helpers** (`divider`, `header`, `success`, `error`, `info`, `warn`) are isolated from business logic, keeping console formatting consistent and centralized.
-- **Model classes** (`Product`, `CartNode`) hold only data and light formatting — no menu or I/O logic.
-- **Structure classes** (`ShoppingCart`, `Stack`, `CashierQueue`, `CashierManager`, `Inventory`, `TopSalesHeap`, `ExpiryHeap`) each encapsulate exactly one data structure's behavior and expose a clean, minimal public API.
-- **`SupermarketSystem`** acts as the sole controller, owning all subsystems and translating user input into calls against them — no other class talks directly to `input()`/`print()` for business decisions.
-- Every custom structure's docstring documents its **time complexity per operation**, keeping performance characteristics visible at the point of use rather than buried in comments.
-- The design favors **composition over inheritance** throughout — every relationship in the codebase is a clean "has-a," not an "is-a."
+| Technology | Purpose |
+|---|---|
+| **Python 3** | Core application language |
+| **PySide6 (Qt for Python)** | Desktop GUI framework |
+| **SQLite** (`sqlite3`) | Embedded relational database |
+| **qt-material** | Dark theme styling |
+| **QtAwesome** | Icon set for sidebar/UI |
+| **Matplotlib** | Dashboard and report charts |
+| **Faker** | Realistic demo data generation |
 
 ---
 
-## 🤝 Contributing
+## 📁 Project Structure
 
-Contributions are what make the open-source community such an incredible place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+```
+supermarket_system/
+├── main.py                     # Application entry point
+├── requirements.txt
+├── config/
+│   └── settings.py             # Paths, seed volumes, tax rate, defaults
+├── database/
+│   ├── db_manager.py           # Connection, schema bootstrap, default admin
+│   └── schema.sql              # Full normalized schema (16 tables)
+├── seed/
+│   └── seeder.py                # Faker-based realistic data generator
+├── models/
+│   └── data_structures.py       # Linked-list cart, Stack, binary search, merge sort, heaps
+├── services/
+│   ├── auth_service.py
+│   ├── product_service.py
+│   ├── cart_service.py
+│   ├── order_service.py
+│   └── report_service.py
+├── ui/
+│   ├── styles.py                # Theme + shared stylesheets
+│   ├── welcome_screen.py        # "Choose User Type" screen
+│   ├── login_screen.py
+│   ├── signup_screen.py
+│   ├── main_window.py           # Sidebar shell + role-based page routing
+│   ├── widgets/
+│   │   └── stat_card.py
+│   ├── employee/                # Dashboard, Products, POS, Orders, Customers,
+│   │                             # Employees, Suppliers, Reports, Settings
+│   └── customer/                # Browse, Cart, Orders, Profile
+└── images/                      # README screenshots
+```
 
-1. **Fork** the repository
-2. **Create your feature branch**
-   ```bash
-   git checkout -b feature/AmazingFeature
-   ```
-3. **Commit your changes**
-   ```bash
-   git commit -m "Add: AmazingFeature"
-   ```
-4. **Push to the branch**
-   ```bash
-   git push origin feature/AmazingFeature
-   ```
-5. **Open a Pull Request**
+---
 
-Please keep pull requests focused and well-described. Bug reports and feature requests are welcome via [Issues](../../issues).
+## ⚙️ Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/your-username/your-repo.git
+cd your-repo/supermarket_system
+
+# 2. Create a virtual environment
+python -m venv venv
+source venv/bin/activate      # On Windows: venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Run the application
+python main.py
+```
+
+On first run, the app automatically creates `supermarket.db`, seeds it with demo data, and provisions the default admin account. This may take a few seconds — subsequent launches are instant.
+
+---
+
+## 🖥️ Usage
+
+**Default administrator login:**
+
+| Username | Password |
+|---|---|
+| `Ibrahim Sherif` | `1975` |
+
+- Choose **Employee** on the welcome screen and log in with the credentials above to reach the full back-office dashboard (products, POS, reports, settings, etc.).
+- Choose **Customer** to sign up for a new account, or log in with any seeded customer using the demo password `password123`, to browse products, manage a cart, and place orders.
+
+---
+
+## 🗃️ Database Design
+
+The database is a normalized SQLite schema of **16 tables**, created automatically from `database/schema.sql`:
+
+`roles`, `users`, `employees`, `customers`, `categories`, `suppliers`, `products`, `inventory_logs`, `shopping_cart`, `orders`, `order_items`, `sales`, `payments`, `reviews`, `settings`, `activity_logs`.
+
+Key relationships:
+- `users` holds credentials and links to either an `employees` or `customers` profile via `role_id`
+- `products` reference a `category` and a `supplier`
+- `orders` link to a `customer` and/or the `employee` who processed it, with related rows in `order_items`, `sales`, and `payments`
+- Foreign keys are enforced (`PRAGMA foreign_keys = ON`), and indexes are defined on the most frequently queried columns (barcode, product name, customer/order lookups)
+
+---
+
+## 🚀 Future Improvements
+
+- [ ] Dedicated Category and Inventory management screens (separate from Products)
+- [ ] Physical receipt/thermal printer integration
+- [ ] Live in-app database restore without requiring a manual restart
+- [ ] Full CRUD for Employees and Suppliers (currently searchable directories)
+- [ ] Barcode scanner hardware integration
+- [ ] Product image uploads and gallery view
+- [ ] Role-based permissions beyond Admin/Manager/Cashier (e.g. per-screen access control)
+- [ ] Automated test suite (unit tests for services, UI tests for critical flows)
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This repository does not yet include a `LICENSE` file. Add one (e.g. the MIT License) before treating this project as open source, so others know how they're permitted to use it.
 
 ---
 
 ## 👤 Author
 
 **Ibrahim Sherif**
-*Machine Learning Engineer*
+Artificial Intelligence Engineering Student
 
-- GitHub: [@ibrahimsherif-eng](https://github.com/ibrahimsherif-eng)
-
-Built as a graduation project for the **Design and Analysis of Algorithms**.
-
-<div align="center">
-
-⭐ If you found this project useful, consider giving it a star!
-
-</div> 
-
----
-
-<div align="center">
-
-Made with ☕ and a genuine love for clean data structures.
-
-**[⬆ Back to Top](#-freshmart--supermarket-management-system)**
-
-</div>

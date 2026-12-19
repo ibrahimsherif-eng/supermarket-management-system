@@ -1,10 +1,6 @@
-![Supermarket Management System project cover](docs/assets/cover.svg)
-
 # Supermarket Management System
 
-![Python, PySide6, SQLite and Matplotlib](docs/assets/stack.svg)
-
-A Python desktop application for exploring both sides of a supermarket transaction. Customers can browse products, while employees use a role-aware workspace for inventory, checkout and reporting.
+A PySide6 desktop demonstration of supermarket inventory and checkout. Follow one sale from an in-memory cart through the order, payment and stock records in SQLite.
 
 [Run locally](#run-locally) · [Try one store workflow](#try-one-store-workflow) · [Follow a sale through the system](#follow-a-sale-through-the-system) · [Code guide](#code-guide) · [Demo boundaries](#demo-boundaries)
 
@@ -25,19 +21,19 @@ flowchart LR
 
 ## Run locally
 
-Use a fresh Python environment on a machine with a graphical desktop.
+Use a fresh Python environment on a machine with a graphical desktop. Run these commands from the repository root. The app creates demonstration data on first launch, so use a writable directory.
 
 ```bash
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-On first launch, [DatabaseManager](database/db_manager.py) opens the local SQLite database, creates the [schema](database/schema.sql) and seeds sample data. Use a writable checkout. Changes persist between launches.
+On first launch, [DatabaseManager](database/db_manager.py) opens the local SQLite database, creates the [schema](database/schema.sql) and seeds sample data. Changes persist between launches.
 
 ## Try one store workflow
 
 1. Choose a user type on the [welcome screen](images/welcome.png). Use the customer view to inspect the catalog.
-2. Sign in as an authorized employee and inspect [product management](images/product_management.png). Note the stock level of a sample product.
+2. Sign in as an authorized employee and open product management. Note the stock level of a sample product.
 3. Complete a sample sale in the POS and compare the product record with the sales view and reports.
 
 ## Follow a sale through the system
@@ -98,6 +94,10 @@ The [order service](services/order_service.py) sums line subtotals, deducts the 
 | [services](services) and [models](models) | Store operations and domain objects |
 | [database](database) and [seed](seed) | SQLite persistence and initial demonstration data |
 | [config](config) | Application defaults |
+
+### Test the undo boundary
+
+Add one item to an empty cart, undo the action and verify that the cart is empty. Next, add it again and edit its quantity. The quantity change has no separate undo entry. Test this behavior before using undo during a checkout demonstration.
 
 ## Demo boundaries
 
